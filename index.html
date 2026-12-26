@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#777F70">
+  <meta name="description" content="Atendimento e consultoria de imagem FL Alfaiataria">
+  <title>FL | Consultoria de Imagem</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="logo.png" alt="FL" onerror="this.style.display='none'">
+    <div><strong>FL ALFAIATARIA</strong><span>CONSULTORIA DE IMAGEM</span></div>
+  </div>
+  <button id="menuButton" class="menu-button" aria-label="Menu">☰</button>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-label">ESPAÇO DE TRABALHO</div>
+    <button class="nav-button active" data-view="inicio">⌂ <span>Início</span></button>
+    <button class="nav-button" data-view="clientes">♙ <span>Clientes</span></button>
+    <button class="nav-button" data-view="cadastro">＋ <span>Novo cliente</span></button>
+    <button class="nav-button" data-view="backup">▤ <span>Backup</span></button>
+    <div class="sidebar-bottom">FL Alfaiataria · Pelotas</div>
+  </aside>
+
+  <main class="main">
+    <section class="view active" id="view-inicio">
+      <div class="page-heading">
+        <div><span class="eyebrow">FL ALFAIATARIA</span><h1>Visão geral</h1><p>Um atendimento pensado em cada detalhe.</p></div>
+        <button class="primary-button" data-go="cadastro">＋ Novo cliente</button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>CLIENTES</span><strong id="totalClientes">0</strong></article>
+        <article class="stat-card"><span>CONSULTORIAS COM REGISTROS</span><strong id="totalConsultorias">0</strong></article>
+      </div>
+      <section class="panel">
+        <div class="panel-heading"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Consultorias recentes</h2></div><button class="text-button" data-go="clientes">Ver clientes</button></div>
+        <div id="recentClients" class="client-grid"><p class="empty-state">Os clientes aparecerão aqui.</p></div>
+      </section>
+      <p class="footer-note">FL Alfaiataria · Elegância em cada detalhe.</p>
+    </section>
+
+    <section class="view" id="view-clientes">
+      <div class="page-heading">
+        <div><span class="eyebrow">RELACIONAMENTO</span><h1>Clientes</h1><p>Cadastros e acompanhamento individual.</p></div>
+        <button class="primary-button" data-go="cadastro">＋ Novo cliente</button>
+      </div>
+      <input class="search" id="searchClients" type="search" placeholder="Buscar cliente por nome ou telefone">
+      <div id="clientList" class="client-grid"><p class="empty-state">Nenhum cliente cadastrado.</p></div>
+    </section>
+
+    <section class="view" id="view-cadastro">
+      <div class="page-heading">
+        <div><span class="eyebrow">FICHA INDIVIDUAL</span><h1 id="formTitle">Novo cliente</h1><p>Dados, preferências e consultoria.</p></div>
+        <button class="secondary-button" data-go="clientes">Voltar</button>
+      </div>
+
+      <form id="clientForm">
+        <input type="hidden" id="clientId">
+
+        <section class="panel form-panel">
+          <div class="section-title"><span class="eyebrow">01 · IDENTIFICAÇÃO</span><h2>Dados do cliente</h2></div>
+          <div class="photo-row">
+            <div class="photo-preview" id="photoPreview">FOTO</div>
+            <div><strong>Foto do cliente</strong><p>Adicione uma imagem para identificar a ficha.</p><label class="upload-button" for="clientPhoto">Escolher foto</label><input type="file" id="clientPhoto" accept="image/*" hidden><button type="button" class="text-button" id="removePhoto">Remover</button></div>
+          </div>
+          <div class="form-grid">
+            <label class="field wide">Nome completo *
+              <input id="clientName" required maxlength="100" placeholder="Nome do cliente">
+            </label>
+            <label class="field">Telefone
+              <input id="clientPhone" type="tel" placeholder="(00) 00000-0000">
+            </label>
+            <label class="field">Nascimento
+              <input id="clientBirth" type="date">
+            </label>
+            <label class="field">Profissão
+              <input id="clientProfession" placeholder="Profissão">
+            </label>
+            <label class="field">Consultor responsável
+              <select id="clientConsultant">
+                <option value="">Selecione o consultor</option>
+                <option value="Sandro">Sandro</option>
+                <option value="André">André</option>
+                <option value="Fabiano">Fabiano</option>
+              </select>
+            </label>
+            <label class="field wide">Objetivo do atendimento
+              <input id="clientGoal" placeholder="Ex.: casamento, trabalho, renovar o guarda-roupa">
+            </label>
+          </div>
+        </section>
+
+        <section class="panel form-panel">
+          <div class="section-title"><span class="eyebrow">02 · ENTREVISTA</span><h2>Construção da imagem</h2><p>As cinco perguntas que orientam a consultoria.</p></div>
+          <div class="form-grid">
+            <label class="field wide">1. Em quais ocasiões você mais precisa se vestir?
+              <textarea id="q1" rows="2" placeholder="Trabalho, eventos, dia a dia..."></textarea>
+            </label>
+            <label class="field wide">2. Como gostaria de ser percebido pelas pessoas?
+              <textarea id="q2" rows="2" placeholder="Elegante, moderno, seguro, discreto..."></textarea>
+            </label>
+            <label class="field wide">3. Quais peças você mais gosta de usar?
+              <textarea id="q3" rows="2" placeholder="Peças favoritas e combinações habituais..."></textarea>
+            </label>
+            <label class="field wide">4. Quais roupas, cores ou estilos não combinam com você?
+              <textarea id="q4" rows="2" placeholder="Preferências e o que prefere evitar..."></textarea>
+            </label>
+            <label class="field wide">5. Qual é sua maior dificuldade na hora de se vestir?
+              <textarea id="q5" rows="2" placeholder="Dificuldades e necessidades..."></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel form-panel">
+          <div class="section-title"><span class="eyebrow">03 · IDENTIDADE</span><h2>Estilo pessoal</h2><p>Selecione um ou mais estilos que representam o cliente.</p></div>
+          <div id="styleOptions" class="choice-grid">
+            <label class="choice"><input type="checkbox" name="styles" value="Clássico"><span>Clássico</span></label>
+            <label class="choice"><input type="checkbox" name="styles" value="Elegante"><span>Elegante</span></label>
+            <label class="choice"><input type="checkbox" name="styles" value="Casual"><span>Casual</span></label>
+            <label class="choice"><input type="checkbox" name="styles" value="Esportivo"><span>Esportivo</span></label>
+            <label class="choice"><input type="checkbox" name="styles" value="Moderno"><span>Moderno</span></label>
+            <label class="choice"><input type="checkbox" name="styles" value="Contemporâneo"><span>Contemporâneo</span></label>
+            <label class="choice"><input type="checkbox" name="styles" value="Criativo"><span>Criativo</span></label>
+            <label class="choice"><input type="checkbox" name="styles" value="Tradicional"><span>Tradicional</span></label>
+            <label class="choice"><input type="checkbox" name="styles" value="Urbano"><span>Urbano</span></label>
+          </div>
+          <label class="field top-space">Observações sobre o estilo
+            <textarea id="styleNotes" rows="2" placeholder="Referências, preferências e detalhes..."></textarea>
+          </label>
+        </section>
+
+        <section class="panel form-panel">
+          <div class="section-title"><span class="eyebrow">04 · MEDIDAS</span><h2>Medidas do cliente</h2><p>Preencha os campos necessários em centímetros.</p></div>
+          <div class="measure-grid">
+            <label class="field">Tórax (cm)<input id="mTorax" type="number" step="0.1" min="0"></label>
+            <label class="field">Cintura (cm)<input id="mCintura" type="number" step="0.1" min="0"></label>
+            <label class="field">Quadril (cm)<input id="mQuadril" type="number" step="0.1" min="0"></label>
+            <label class="field">Ombro (cm)<input id="mOmbro" type="number" step="0.1" min="0"></label>
+            <label class="field">Manga (cm)<input id="mManga" type="number" step="0.1" min="0"></label>
+            <label class="field">Comprimento paletó (cm)<input id="mPaleto" type="number" step="0.1" min="0"></label>
+            <label class="field">Comprimento calça (cm)<input id="mCalca" type="number" step="0.1" min="0"></label>
+            <label class="field">Pescoço (cm)<input id="mPescoco" type="number" step="0.1" min="0"></label>
+          </div>
+          <label class="field top-space">Outras medidas / observações<textarea id="measureNotes" rows="2" placeholder="Anotações complementares..."></textarea></label>
+        </section>
+
+        <section class="panel form-panel">
+          <div class="section-title"><span class="eyebrow">05 · PALETA</span><h2>Cores que favorecem</h2><p>Marque as cores indicadas na consultoria.</p></div>
+          <div class="color-grid" id="colorOptions">
+            <label class="color-choice"><input type="checkbox" name="colors" value="Azul-marinho"><i style="--swatch:#1D3046"></i><span>Azul-marinho</span></label>
+            <label class="color-choice"><input type="checkbox" name="colors" value="Azul"><i style="--swatch:#547795"></i><span>Azul</span></label>
+            <label class="color-choice"><input type="checkbox" name="colors" value="Cinza"><i style="--swatch:#888888"></i><span>Cinza</span></label>
+            <label class="color-choice"><input type="checkbox" name="colors" value="Preto"><i style="--swatch:#282828"></i><span>Preto</span></label>
+            <label class="color-choice"><input type="checkbox" name="colors" value="Branco"><i style="--swatch:#F8F7F2"></i><span>Branco</span></label>
+            <label class="color-choice"><input type="checkbox" name="colors" value="Bege"><i style="--swatch:#D7C5A5"></i><span>Bege</span></label>
+            <label class="color-choice"><input type="checkbox" name="colors" value="Marrom"><i style="--swatch:#795942"></i><span>Marrom</span></label>
+            <label class="color-choice"><input type="checkbox" name="colors" value="Verde"><i style="--swatch:#72816C"></i><span>Verde</span></label>
+            <label class="color-choice"><input type="checkbox" name="colors" value="Bordô"><i style="--swatch:#713D4C"></i><span>Bordô</span></label>
+            <label class="color-choice"><input type="checkbox" name="colors" value="Vinho"><i style="--swatch:#592F40"></i><span>Vinho</span></label>
+            <label class="color-choice"><input type="checkbox" name="colors" value="Terracota"><i style="--swatch:#B87558"></i><span>Terracota</span></label>
+            <label class="color-choice"><input type="checkbox" name="colors" value="Off-white"><i style="--swatch:#EAE4D8"></i><span>Off-white</span></label>
+          </div>
+          <label class="field top-space">Observações sobre as cores<textarea id="colorNotes" rows="2" placeholder="Combinações e orientações..."></textarea></label>
+        </section>
+
+        <section class="panel form-panel">
+          <div class="section-title"><span class="eyebrow">06 · HISTÓRICO</span><h2>Peças adquiridas</h2><p>Selecione os itens comprados pelo cliente.</p></div>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="pieces" value="Terno"><span>Terno</span></label>
+            <label class="choice"><input type="checkbox" name="pieces" value="Blazer"><span>Blazer</span></label>
+            <label class="choice"><input type="checkbox" name="pieces" value="Calça"><span>Calça</span></label>
+            <label class="choice"><input type="checkbox" name="pieces" value="Camisa"><span>Camisa</span></label>
+            <label class="choice"><input type="checkbox" name="pieces" value="Colete"><span>Colete</span></label>
+            <label class="choice"><input type="checkbox" name="pieces" value="Gravata"><span>Gravata</span></label>
+            <label class="choice"><input type="checkbox" name="pieces" value="Sapato"><span>Sapato</span></label>
+            <label class="choice"><input type="checkbox" name="pieces" value="Cinto"><span>Cinto</span></label>
+            <label class="choice"><input type="checkbox" name="pieces" value="Outros"><span>Outros</span></label>
+          </div>
+          <label class="field top-space">Detalhes das peças / compra<textarea id="piecesNotes" rows="2" placeholder="Peças, cores, tecidos ou detalhes relevantes..."></textarea></label>
+        </section>
+
+        <section class="panel form-panel">
+          <div class="section-title"><span class="eyebrow">07 · EVOLUÇÃO</span><h2>Checklist da consultoria</h2><p>Marque as etapas realizadas. O progresso será salvo nesta ficha.</p></div>
+          <div class="check-summary">
+            <div><strong id="checkPercent">0%</strong><span id="checkMessage">Vamos começar?</span></div>
+            <div class="face" id="checkFace">🙂</div>
+          </div>
+          <div class="progress-track"><div id="checkBar"></div></div>
+          <div class="checklist" id="clientChecklist">
+            <label><input type="checkbox" name="steps" value="Entrevista inicial realizada"> Entrevista inicial realizada</label>
+            <label><input type="checkbox" name="steps" value="Estilo pessoal identificado"> Estilo pessoal identificado</label>
+            <label><input type="checkbox" name="steps" value="Medidas registradas"> Medidas registradas</label>
+            <label><input type="checkbox" name="steps" value="Cores selecionadas"> Cores selecionadas</label>
+            <label><input type="checkbox" name="steps" value="Necessidades identificadas"> Necessidades identificadas</label>
+            <label><input type="checkbox" name="steps" value="Sugestões apresentadas"> Sugestões apresentadas</label>
+            <label><input type="checkbox" name="steps" value="Recomendações registradas"> Recomendações registradas</label>
+            <label><input type="checkbox" name="steps" value="Próximo atendimento definido"> Próximo atendimento definido</label>
+          </div>
+          <label class="field top-space">Recomendações e próximos passos<textarea id="recommendations" rows="3" placeholder="Orientações e retorno combinado..."></textarea></label>
+        </section>
+
+        <div class="form-actions">
+          <button type="button" class="secondary-button" data-go="clientes">Cancelar</button>
+          <button type="submit" class="primary-button">Salvar ficha</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="view" id="view-backup">
+      <div class="page-heading"><div><span class="eyebrow">SEGURANÇA</span><h1>Backup</h1><p>Uma cópia dos cadastros e consultorias.</p></div></div>
+      <section class="panel backup-panel">
+        <h2>Seus dados</h2>
+        <p>Exporte um arquivo para guardar os cadastros, fotos, medidas e checklists. A restauração substitui os dados existentes neste aparelho.</p>
+        <button class="primary-button" id="exportBackup">Exportar backup</button>
+        <div class="divider"></div>
+        <label class="field">Restaurar arquivo de backup<input type="file" id="importBackup" accept=".json,application/json"></label>
+      </section>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
